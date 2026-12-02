@@ -1,0 +1,843 @@
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("/fonts/ClashGrotesk-Medium.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+/* full weight axis, only where the weight itself moves (service words, quote) */
+@font-face {
+  font-family: "Clash Grotesk Var";
+  src: url("/fonts/ClashGrotesk-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+/* tokens straight from the Figma file (node 124-5) */
+:root {
+  --paper: #f3f2f1;
+  --navy: #1b3e39;
+  --ink: #1a1916;
+  --impuls: #f55e02;
+  --faden: #c8d1e0;
+  --screen: #5cf4d2;
+  --word: #30241d;
+
+  --gutter: 96px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* notebook rules: half the weight of solid navy */
+  --rule: color-mix(in srgb, var(--navy) 50%, transparent);
+  /* optical correction for the italic serif layer */
+  --serif-shift: 0px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Clash Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: 96px;
+  pointer-events: none;
+}
+.site-header .logo,
+.site-header .nav {
+  pointer-events: auto;
+}
+/* sits flush in the corner at rest. The slide out of the corner is scrubbed by
+   the scroll timeline (same one that grows the photo), not a CSS transition —
+   so logo and image move together. transform, so the move costs no reflow. */
+.logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  color: var(--impuls);
+  transform: translate(0, 0);
+  transition: color 0.5s var(--ease);
+  will-change: transform;
+}
+/* dark like the word colour once the turquoise field is behind it */
+.site-header.on-screen .logo {
+  color: var(--word);
+}
+.logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wave-band {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  will-change: transform, opacity;
+}
+
+/* Navigation: ganz oben die ruhige Textzeile aus dem Entwurf, danach eine
+   schwebende Glas-Pille. Sie weicht beim Runterscrollen und kommt beim
+   Hochscrollen zurück. */
+.nav {
+  position: absolute;
+  top: 36px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 76px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 16px;
+  letter-spacing: 0.72px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: transparent;
+  transition:
+    top 0.6s var(--ease),
+    right 0.6s var(--ease),
+    gap 0.6s var(--ease),
+    padding 0.6s var(--ease),
+    font-size 0.6s var(--ease),
+    background-color 0.6s var(--ease),
+    border-color 0.6s var(--ease),
+    box-shadow 0.6s var(--ease),
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+.site-header.is-pill .nav {
+  top: 18px;
+  right: 28px;
+  gap: 2px;
+  padding: 6px;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  border-color: color-mix(in srgb, var(--navy) 14%, transparent);
+  box-shadow: 0 14px 40px -18px color-mix(in srgb, var(--navy) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.site-header.nav-hidden .nav,
+.site-header.nav-dialog .nav {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+.nav a {
+  position: relative;
+  padding: 0;
+  border-radius: 99px;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.75;
+  transition:
+    color 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    padding 0.6s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.site-header.is-pill .nav a {
+  padding: 11px 18px;
+  opacity: 1;
+}
+/* orange is a hover state, not a permanent marker */
+.nav a:hover {
+  color: var(--impuls);
+  opacity: 1;
+}
+.site-header.is-pill .nav a:hover {
+  background: color-mix(in srgb, var(--navy) 7%, transparent);
+}
+/* aktive Sektion: oranger Punkt */
+.site-header.is-pill .nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--impuls);
+}
+/* Kontakt: erst in der Pille ein CTA, orange und weiß wie das Logo */
+.site-header.is-pill .nav a.nav-cta {
+  color: #fff;
+  background: var(--impuls);
+  margin-left: 4px;
+}
+.site-header.is-pill .nav a.nav-cta:hover {
+  background: color-mix(in srgb, var(--impuls) 86%, #000);
+  color: #fff;
+}
+.site-header.is-pill .nav a.nav-cta.is-active::after {
+  background: #fff;
+}
+
+/* ---------- pinned stage ---------- */
+.stage {
+  position: relative;
+  /* intro band must clear a 3-line headline (72px) under the 96px header */
+  --intro-min: 340px;
+  --hero-max: 560px;
+  --hero-min: 220px;
+  min-height: max(100svh, calc(96px + var(--intro-min) + var(--hero-min)));
+}
+.stage-inner {
+  position: relative;
+  height: 100svh;
+  min-height: inherit;
+  overflow: hidden;
+  /* single source of truth: the hero height. The vertical rule is derived from
+     it, so it always ends exactly at the top edge of the photo.
+     On a short window the photo yields so the headline keeps --intro-min. */
+  --hero-h: clamp(
+    var(--hero-min),
+    calc(100svh - 96px - var(--intro-min)),
+    var(--hero-max)
+  );
+}
+
+.rule-h,
+.rule-v {
+  position: absolute;
+  z-index: 3;
+  background: var(--faden);
+}
+.rule-h {
+  top: 96px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+/* runs from the header rule down to wherever the photo currently starts */
+.rule-v {
+  top: 96px;
+  left: var(--gutter);
+  width: 1px;
+  height: max(0px, calc(100% - var(--hero-h) - 96px));
+}
+
+/* centred in the band between the header rule and the top of the photo.
+   Bound to --hero-h, so it stays centred as the photo grows. */
+.intro-copy {
+  position: absolute;
+  z-index: 4;
+  top: 96px;
+  bottom: var(--hero-h);
+  left: 116px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+}
+.headline {
+  margin: 0;
+  font-size: 64px;
+  line-height: 72px;
+  letter-spacing: -0.768px;
+  color: var(--navy);
+  max-width: 702px;
+}
+.headline .line {
+  display: block;
+  will-change: transform, filter, opacity;
+}
+.lede {
+  width: min(500px, 36vw);
+  flex: none;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 23px;
+  line-height: 35px;
+  will-change: transform, filter, opacity;
+}
+.lede p {
+  margin: 0 0 40px;
+}
+
+/* hero: full-width band (screen 2) -> fullbleed (screen 3) */
+/* anchored to the bottom of the frame, then pushed up as it expands */
+.hero {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  overflow: hidden;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hero-h);
+  will-change: height;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+/* screen 4/5: #5CF4EA on mix-blend-screen, not a tint */
+.hero-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--screen);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ---------- services (screens 4 + 5) ---------- */
+.services {
+  position: absolute;
+  z-index: 4;
+  /* runs off the right edge so the rules read like notebook lines */
+  inset: 0 -64px 0 var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+/* flex so an over-wide word overflows to the LEFT and the right edge stays
+   locked to the gutter — matches "Künstliche Intelligenz" in the design */
+.service {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 160px;
+  border-top: 1px solid var(--rule);
+  will-change: transform, filter, opacity;
+}
+.service:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+/* inline-block so the hover box hugs the glyphs, not the whole row */
+.service-word {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  pointer-events: auto;
+  font-family: "Clash Grotesk Var", "Clash Grotesk", system-ui, sans-serif;
+  font-size: clamp(48px, 8.6vw, 124px);
+  font-weight: 330;
+  line-height: 1.12;
+  letter-spacing: -3px;
+  color: var(--word);
+  transition:
+    font-weight 0.55s var(--ease),
+    color 0.45s var(--ease);
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* both layers centre in the same box, so neither font's line box sets the baseline */
+.word-sans {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition:
+    opacity 0.45s var(--ease),
+    filter 0.45s var(--ease);
+}
+.service-word:hover,
+.service-word:focus-visible {
+  font-weight: 640;
+  color: var(--impuls);
+  outline: none;
+}
+/* kleiner Pfeil: das Wort ist klickbar */
+.service-word::after {
+  content: "\2197";
+  position: absolute;
+  top: 0.14em;
+  right: -0.5em;
+  font-family: "Clash Grotesk", system-ui, sans-serif;
+  font-size: 0.26em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--impuls);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+.service-word:hover::after,
+.service-word:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.stage-inner {
+  transform-origin: 50% 50%;
+}
+.about-kicker {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 0.72px;
+  color: var(--impuls);
+  margin-bottom: 28px;
+  will-change: transform, filter, opacity;
+}
+/* a longer statement than the hero line, so a step below it in scale */
+/* sized so each sentence holds one line — no orphaned "disaster." */
+.about-headline {
+  margin: 0 0 40px;
+  font-size: 38px;
+  line-height: 50px;
+  letter-spacing: -0.4px;
+  color: var(--navy);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.about-headline .line {
+  display: block;
+  will-change: transform, filter, opacity;
+}
+/* same accent voice as the services hover */
+.about-headline em,
+.about-lede em {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--impuls);
+}
+.about-lede {
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  margin: 0 0 44px;
+  max-width: 470px;
+  will-change: transform, filter, opacity;
+}
+.about-lede p {
+  margin: 0 0 20px;
+}
+.about-lede p:last-child {
+  margin-bottom: 0;
+}
+.about-lede em {
+  font-size: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-sans,
+  .service-word {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* =====================================================================
+   Sitemap-Entwurf: neue Sektionen. Alles baut auf den vorhandenen Tokens,
+   Hairlines (96px-Gutter) und Akzent-Regeln auf.
+   ===================================================================== */
+
+/* sichtbare Platzhalter, nichts davon ist Endtext */
+.ph {
+  font-style: italic;
+  opacity: 0.55;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.lede em,
+.st-headline em,
+.pencil em {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--impuls);
+}
+.sign {
+  display: block;
+  color: var(--impuls);
+  width: 220px;
+  will-change: clip-path, filter;
+}
+.sign svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* sits on the top edge of the photo and rides it up while it grows */
+
+/* ---------- Themen-Panel: vierteilige Struktur ---------- */
+.topic-parts {
+  margin: 0;
+}
+.topic-parts dt {
+  font-size: 15px;
+  letter-spacing: 0.72px;
+  color: var(--impuls);
+  margin: 0 0 6px;
+}
+.topic-parts dd {
+  margin: 0 0 26px;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* ---------- Story-Statements ---------- */
+.statement,
+.role,
+.fit {
+  position: relative;
+  background: var(--paper);
+  padding: 170px 0 180px;
+  overflow: hidden;
+}
+.st-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--faden);
+}
+.st-gutter {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  width: 1px;
+  height: 100%;
+  background: var(--faden);
+}
+.st-inner {
+  position: relative;
+  padding: 0 var(--gutter) 0 120px;
+}
+.st-kicker {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 0.72px;
+  color: var(--impuls);
+  margin-bottom: 28px;
+}
+.st-headline {
+  margin: 0 0 56px;
+  font-size: clamp(38px, 4.9vw, 70px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  font-weight: 400;
+  max-width: 1180px;
+}
+.st-headline--md {
+  font-size: clamp(32px, 3.6vw, 52px);
+}
+.st-headline .line {
+  display: block;
+  will-change: transform, filter, opacity;
+}
+.st-body {
+  max-width: 470px;
+  margin-left: auto;
+  margin-right: min(8vw, 120px);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 27px;
+}
+.st-body p {
+  margin: 0;
+}
+.st-quote {
+  margin: 56px 0 0;
+  max-width: 560px;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 34px;
+  color: var(--impuls);
+}
+/* same screen pass as the hero field, just lighter */
+
+/* ---------- Buttons: same quiet voice as .lede-link ---------- */
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  font-size: 20px;
+  letter-spacing: 0.3px;
+  color: var(--paper);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 5px;
+  text-decoration: none;
+  transition:
+    background 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.btn:hover {
+  background: var(--impuls);
+  border-color: var(--impuls);
+}
+.btn--cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 38px;
+  font-family: inherit;
+  font-size: 22px;
+  color: #fff;
+  background: var(--impuls);
+  border-color: var(--impuls);
+  border-radius: 99px;
+  cursor: pointer;
+  box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--impuls) 80%, transparent);
+  transition:
+    background 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.btn--cta:hover {
+  background: color-mix(in srgb, var(--impuls) 88%, #000);
+  border-color: color-mix(in srgb, var(--impuls) 88%, #000);
+  transform: translateY(-3px);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--navy);
+}
+.btn--ghost:hover {
+  color: var(--paper);
+}
+
+/* ---------- Über Felix: Zusatz ---------- */
+.about-sign {
+  width: 200px;
+  margin: 0 0 44px;
+}
+/* milestone dot sits on the vertical hairline */
+.partners-label {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 0.72px;
+  color: var(--impuls);
+  margin-bottom: 24px;
+}
+.partner-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+}
+.partner-slots li {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  border: 1px dashed var(--rule);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 14px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 96px var(--gutter) 56px 120px;
+  background: var(--paper);
+  border-top: 1px solid var(--faden);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+}
+.foot-sdg p {
+  margin: 0 0 32px;
+  max-width: 640px;
+  font-family: "Clash Grotesk", system-ui, sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.sdgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sdg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 210px;
+  padding: 22px 22px 24px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--sdg, var(--navy));
+  font-size: 16px;
+  line-height: 21px;
+  overflow: hidden;
+  transition: transform 0.6s var(--ease);
+}
+.sdg:hover {
+  transform: translateY(-6px);
+}
+.sdg b {
+  font-family: "Clash Grotesk", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(64px, 6vw, 96px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.sdg span {
+  max-width: 220px;
+  font-weight: 500;
+}
+.foot-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 28px;
+}
+.foot-links a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.4s var(--ease);
+}
+.foot-links a:hover {
+  color: var(--impuls);
+}
+/* orange spot under the pointer tip, fading out radially into the navy */
+
+/* ---------- 1.2 Bergkette ---------- */
+.statement--ridge {
+  padding-bottom: 420px;
+}
+.ridge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 340px;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* ---------- Warum | Wie Split-Screen ---------- */
+.split {
+  position: relative;
+  background: var(--paper);
+}
+.split-inner {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.split-col {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.split-panel {
+  position: relative;
+  flex: none;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+}
+.split-panel--text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 72px 12vh 120px;
+  background: var(--paper);
+}
+.split-col--right .split-panel--text {
+  padding-left: 72px;
+}
+.split-panel--ink {
+  background: var(--navy);
+  color: var(--paper);
+}
+.split-panel--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+.split-headline {
+  margin: 0 0 28px;
+  font-weight: 400;
+  font-size: clamp(30px, 2.9vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.split-panel--ink .split-headline {
+  color: var(--paper);
+}
+.split-headline em,
+.split-quote em {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--impuls);
+}
+.split-body {
+  margin: 0;
+  max-width: 470px;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 27px;
+}
+.split-quote {
+  position: relative;
+  margin: 52px 0 0;
+  padding-top: 30px;
+  max-width: 560px;
+  font-family: "Clash Grotesk Var", "Clash Grotesk", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-indent: -0.42em;
+}
+.split-quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 2px;
+  background: var(--impuls);
+}
+.split-quote em {
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+}
+/* the seam between the halves is the notebook's vertical rule */

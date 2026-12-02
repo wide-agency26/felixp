@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Felix Pliester — Transformation, die im Betrieb ankommt.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Public+Sans:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/sections.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="Felix Pliester">
+        <svg class="logo-mark" viewBox="0 0 106.979 106.997" fill="currentColor" aria-hidden="true">
+          <path class="wave-band" d="M104.458 106.564C104.458 106.564 98.6387 85.5577 96.8792 81.2895C93.5138 70.0417 88.8587 58.5083 82.0787 48.8757C77.138 41.8561 70.8554 36.0434 63.5626 31.5203C53.5615 25.3145 42.0834 21.3257 30.6145 18.7433C20.5427 16.5171 10.3942 15.4055 0 15.2581V3.81376C10.0902 4.08091 19.9838 5.14029 29.8345 7.13314C43.9902 10.0472 58.2841 14.8036 70.4747 22.6123C83.5035 30.9584 92.0276 42.0035 98.4453 55.9812C101.264 62.1255 103.57 68.362 105.462 74.8381L105.179 83.7307L104.961 95.6817V106.389L104.461 106.567L104.458 106.564Z"/>
+          <path class="wave-band" d="M83.3036 106.893C81.8542 101.178 80.279 95.697 78.3506 90.1975C74.2881 78.6917 69.1663 68.5524 60.8141 59.5554C54.378 52.6249 46.7689 46.9135 38.3062 42.6729C32.9325 39.98 27.347 38.1468 21.5066 36.7373C14.4994 35.116 7.51669 34.0352 0.315996 33.2245L0.325208 22.2561C8.03256 22.8027 15.5772 23.6226 23.088 25.2193C32.3491 27.0709 41.0421 30.4793 49.0657 35.4354C55.0105 39.1048 60.507 43.4007 65.5245 48.2492C77.0701 59.4019 83.8993 71.5647 89.0058 86.7276C91.2074 93.3173 92.9731 99.8762 94.5207 106.776L83.2974 106.89L83.3036 106.893Z"/>
+          <path class="wave-band" d="M74.9115 106.813L63.4334 106.847C61.7169 101.731 59.7947 96.9099 57.289 92.2149C53.4446 85.0111 48.6328 78.3908 42.7403 72.7531C34.689 65.0519 25.7042 61.2504 14.8863 59.0027C10.0592 58.0231 5.29052 57.4213 0.325265 57.1327V46.1858C5.92307 46.499 11.3213 47.1469 16.7809 48.2462C29.6255 50.8654 40.2223 55.4315 49.8304 64.404L53.9666 68.5923C61.1366 76.4655 66.7681 85.5147 70.8306 95.3808C72.3752 99.1331 73.6372 102.812 74.9115 106.816V106.813Z"/>
+          <path class="wave-band" d="M54.1114 106.865L41.8994 106.887C38.0703 99.956 32.8041 94.1095 26.4817 89.4544C18.8449 83.743 9.88783 80.3622 0.322737 79.7051V68.7336C7.60941 69.2034 14.7794 70.8616 21.5072 73.8954C28.2811 76.963 34.3579 81.2005 39.7254 86.3346C45.8329 92.175 50.6447 99.127 54.1114 106.865Z"/>
+          <path class="wave-band" d="M105.732 42.547L105.867 51.4489C104.27 47.4355 102.713 43.7507 100.699 40.0721C93.701 27.2889 83.4788 19.8364 70.5452 13.6307C63.802 10.3942 56.9852 7.60909 50.0117 4.89156C45.3474 3.07373 40.7537 1.52612 35.9911 0.0214956L49.2287 0.377692L65.7734 1.35723L80.012 8.93561C84.2465 11.1895 88.1769 13.7043 92.049 16.5263C96.8976 20.0975 101.141 24.1569 104.725 29.0331C105.241 33.5439 105.658 37.9134 105.729 42.5501L105.732 42.547Z"/>
+          <path class="wave-band" d="M29.9816 106.939L16.0746 106.997C11.8893 102.689 6.44196 100.291 0.33442 100.205L0.315996 89.2456C8.834 89.3039 16.7901 92.5373 22.9437 98.3777C25.5967 100.886 27.8137 103.629 29.9816 106.942V106.939Z"/>
+          <path class="wave-band" d="M106.84 19.7013C102.127 13.8364 97.567 9.75549 91.0664 6.00314C87.7255 4.07477 84.3478 2.54558 80.7858 0.853651C81.1482 0.773814 81.6518 0.675553 82.0479 0.666341L87.9435 0.558868L93.3448 0.408405L103.601 0.0921276L106.671 7.89156e-06L106.979 3.86904V17.601L106.843 19.6983L106.84 19.7013Z"/>
+        </svg>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#leistungen" data-nav="stage">Leistungen</a>
+        <a href="#proof" data-nav="proof">Projekte</a>
+        <a href="#ueber" data-nav="ueber">Über Felix</a>
+        <a href="#kontakt" data-nav="kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="stage-inner">
+        <!-- rules from screen 2: full-width under the header, vertical at the 96px gutter -->
+        <div class="rule-h" aria-hidden="true"></div>
+        <div class="rule-v" aria-hidden="true"></div>
+
+        <div class="intro-copy">
+          <h1 class="headline">
+            <span class="line">Transformation, die</span>
+            <span class="line">im Betrieb ankommt.</span>
+          </h1>
+          <div class="lede">
+            <p>
+              Eins ist sicher: Veränderung kommt. Entweder
+              <em>by design</em> oder <em>by disaster</em>.
+            </p>
+            <a class="lede-link" href="#flipchart">Arbeitsweise ansehen</a>
+          </div>
+        </div>
+
+        <span class="hero-sign sign" data-signature aria-hidden="true"></span>
+
+        <figure class="hero">
+          <img class="hero-img" src="/hero.jpg" alt="" />
+          <div class="hero-tint" aria-hidden="true"></div>
+          <div class="hero-solid" aria-hidden="true"></div>
+        </figure>
+
+        <ul class="services" id="leistungen">
+          <li class="service">
+            <span class="service-word" role="button" tabindex="0">
+              <span class="word-sans">Digitalisierung &amp; KI</span>
+            </span>
+            <div class="service-copy" hidden>
+              <dl class="topic-parts">
+                <dt>Das Problem</dt><dd>„Unsere Prozesse sind über die Jahre gewachsen und laufen auf Papier und in Excel. Nichts ist verbunden, wir arbeiten doppelt, machen Fehler, und selbst neue Tools ändern daran nichts.“</dd>
+                <dt>Was wir gemeinsam tun</dt><dd>Digitalisierung ist mehr, als Software zu installieren. Wir bauen Prozesse, die zusammenpassen, und nehmen die Menschen dabei mit. Mein KI-Angebot ist gerade in Entwicklung.</dd>
+                <dt>Was Ihr Team danach hat</dt><dd>Ihre Prozesse greifen ineinander, und niemand erfasst Daten doppelt. Die digitalen Werkzeuge lohnen sich im Alltag.</dd>
+                <dt>Aus der Praxis</dt><dd>2020 habe ich einen Energiehändler 30 Monate lang auf dem Weg zur Prozessorganisation begleitet. Am Ende standen ein einheitliches Produktangebot und eine eigene Anwendung für Vertragsabschlüsse.</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-word" role="button" tabindex="0">
+              <span class="word-sans">Innovation</span>
+            </span>
+            <div class="service-copy" hidden>
+              <dl class="topic-parts">
+                <dt>Das Problem</dt><dd>„Wir haben viele Ideen, aber nichts davon schafft es vom Prototypen bis zum Serienprodukt.“</dd>
+                <dt>Was wir gemeinsam tun</dt><dd>Erst verstehen wir das Problem Ihrer Kunden, dann kümmern wir uns um die Lösung. So entstehen Produkte, die der Markt wirklich braucht.</dd>
+                <dt>Was Ihr Team danach hat</dt><dd>Ihr Produkt geht in Serie und auf den Markt. Und Ihr Team hat einen Ablauf, den es beim nächsten Projekt wiederholen kann.</dd>
+                <dt>Aus der Praxis</dt><dd>2016 habe ich im Maschinenbau als Interimsmanager einen Transportbehälter für Impfstoffe vom Prototyp bis zur Produktionsreife gebracht.</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-word" role="button" tabindex="0">
+              <span class="word-sans">Menschen &amp; Wandel</span>
+            </span>
+            <div class="service-copy" hidden>
+              <dl class="topic-parts">
+                <dt>Das Problem</dt><dd>„Wir müssen uns verändern, aber die Leute ziehen nicht mit.“</dd>
+                <dt>Was wir gemeinsam tun</dt><dd>Wir holen Ihre Leute früh ins Boot. Mit Ihren Führungskräften machen wir aus der Strategie klare Ziele und Zuständigkeiten. Denn Menschen tragen mit, was sie selbst mitgestaltet haben.</dd>
+                <dt>Was Ihr Team danach hat</dt><dd>Ihre Leute tragen den Wandel mit, und Ihre Führungskräfte gehen voran. Die Strategie ist im Alltag sichtbar und lässt sich mit klaren Kennzahlen steuern.</dd>
+                <dt>Aus der Praxis</dt><dd>2019 habe ich fünf Fallstudien zur Messung von Unternehmenskultur erstellt. Dazu gehörten ein Weltmarktführer der Messtechnik und ein Stadtwerk.</dd>
+              </dl>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="statement statement--ridge" id="problem">
+      <div class="st-rule" aria-hidden="true"></div>
+      <svg class="ridge" aria-hidden="true">
+        <defs>
+          <pattern id="hatch-0" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1a1916" stroke-width="1.6"/></pattern>
+          <pattern id="hatch-1" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="6" stroke="#3b3a36" stroke-width="1.2"/></pattern>
+          <pattern id="hatch-2" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(26)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6b6a64" stroke-width="1"/></pattern>
+          <pattern id="hatch-3" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(20)"><line x1="0" y1="0" x2="0" y2="10" stroke="#9a9993" stroke-width="0.8"/></pattern>
+          <pattern id="hatch-accent" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="7" stroke="#f55e02" stroke-width="1.3"/></pattern>
+          <linearGradient id="ridge-fade-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff"/>
+            <stop offset="0.32" stop-color="#fff"/>
+            <stop offset="0.9" stop-color="#000"/>
+          </linearGradient>
+          <mask id="ridge-fade" maskUnits="userSpaceOnUse" x="0" y="-20" width="100%" height="380">
+            <rect x="0" y="-20" width="100%" height="380" fill="url(#ridge-fade-grad)"/>
+          </mask>
+        </defs>
+        <g class="ridge-layers" mask="url(#ridge-fade)"></g>
+      </svg>
+      <div class="st-gutter" aria-hidden="true"></div>
+      <div class="st-inner">
+        <span class="st-kicker" data-reveal>Das Problem</span>
+        <h2 class="st-headline" data-reveal data-stagger>
+          <span class="line">Die meisten Transformationen</span>
+          <span class="line">scheitern nicht im Vorstand.</span>
+          <span class="line">Sie scheitern <em>im Betrieb.</em></span>
+        </h2>
+        <div class="st-body" data-reveal>
+          <p>Die Strategie wird oben beschlossen. Ob sie funktioniert, entscheiden die Menschen, die sie jeden Tag umsetzen. Und genau dort verlieren die meisten Pläne den Kontakt zur Realität.</p>
+        </div>
+        <blockquote class="st-quote st-quote--journey">„He will never execute it <em>down the shop floor</em> because he has <em>no connection</em> to it.“</blockquote>
+      </div>
+    </section>
+
+    <section class="now" id="warum-jetzt">
+      <div class="now-inner">
+        <img class="now-img now-img--a" src="/img/mood-alm-valley.jpg" alt="" />
+        <img class="now-img now-img--b" src="/img/felix-bench.jpg" alt="" />
+        <div class="now-shade" aria-hidden="true"></div>
+        <div class="now-grain" aria-hidden="true"></div>
+        <div class="now-fade-top" aria-hidden="true"></div>
+        <div class="gblur gblur--top" aria-hidden="true"></div>
+        <div class="gblur gblur--bottom" aria-hidden="true"></div>
+
+        <h2 class="now-giant" aria-label="Warum jetzt?">
+          <span class="now-word">Warum</span>
+          <span class="now-word">jetzt?</span>
+        </h2>
+
+        <ol class="now-reasons">
+          <li class="now-reason">
+            <span class="now-num">01</span>
+            <p>Im Mittelstand steht der Generationswechsel an. Viele Betriebe bekommen in den nächsten Jahren eine neue Führung.</p>
+          </li>
+          <li class="now-reason">
+            <span class="now-num">02</span>
+            <p>Digitalisierung und KI verändern die Arbeit im Betrieb. Wer gutes Engineering hat, kann es damit noch stärker machen.</p>
+          </li>
+          <li class="now-reason">
+            <span class="now-num">03</span>
+            <p>Neue Strategien und neue Technik bringen nur etwas, wenn sie im Betrieb ankommen. Dafür braucht es die Menschen, die dort jeden Tag arbeiten.</p>
+          </li>
+        </ol>
+
+        <div class="now-turn">
+          <p class="now-conclusion">Veränderung kommt. Entweder <em>by design</em> oder <em>by disaster</em>.</p>
+          <p class="now-question">Die Frage ist also nicht, ob sie kommt. Entscheidend ist, dass Sie sie gemeinsam mit den Menschen vor Ort gestalten.</p>
+        </div>
+
+        <p class="now-why">Warum <em>ich?</em></p>
+
+        <div class="now-guide">
+          <span class="now-name">Felix Pliester</span>
+          <span class="now-role">Transformationsdesigner</span>
+          <span class="sign now-sign" data-signature data-signature-manual aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split" id="flipchart">
+      <div class="split-inner">
+        <div class="split-col split-col--left">
+          <article class="split-panel split-panel--text">
+            <span class="split-big" aria-hidden="true">Warum.</span>
+            <span class="st-kicker">Warum Inhaber zuhören</span>
+            <h2 class="split-headline">Inhaber hören mir zu, weil ich das Problem <em>von innen</em> kenne, nicht von einer Folie.</h2>
+            <p class="split-body">Ich begleite seit vielen Jahren Unternehmen im Mittelstand bei Strategie und Innovation.</p>
+          </article>
+          <figure class="split-panel split-panel--photo">
+            <img src="/img/felix-notes.jpg" alt="Felix Pliester schreibt Notizen" loading="lazy" />
+          </figure>
+        </div>
+        <div class="split-col split-col--right">
+          <article class="split-panel split-panel--text split-panel--ink">
+            <span class="split-big" aria-hidden="true">Wie.</span>
+            <span class="st-kicker">Wie ich arbeite</span>
+            <h2 class="split-headline">Ich arbeite mit Papier, Stift und <em>Flipchart</em>, mitten in Ihrem Team.</h2>
+            <p class="split-body">So ist Ihr Team von Anfang an dabei und geht mit Ergebnissen aus dem Raum, die es sofort nutzen kann. Erst am Ende fassen wir alles für die Geschäftsführung zusammen.</p>
+            <blockquote class="split-quote">„Dabei ist mir eines wichtig: pragmatisch etwas zu schaffen, <em>das taugt.</em>“</blockquote>
+          </article>
+          <figure class="split-panel split-panel--photo">
+            <img src="/img/mood-seminarraum.jpg" alt="Workshop-Raum mit Blick auf die Berge" loading="lazy" />
+          </figure>
+        </div>
+        <div class="split-seam" aria-hidden="true">
+          <span class="seam-label"><span class="seam-a">Warum</span><span class="seam-b">Wie</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="role" id="rolle">
+      <div class="st-rule" aria-hidden="true"></div>
+      <div class="st-gutter" aria-hidden="true"></div>
+      <div class="role-inner">
+        <span class="st-kicker" data-reveal>Meine Rolle</span>
+        <div class="role-bridge" aria-hidden="true">
+          <span class="role-word role-word--l">Vorstand</span>
+          <span class="role-line-wrap">
+            <svg class="role-line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <path class="role-path" d="M0 100 L1000 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="role-dot"></span>
+          </span>
+          <span class="role-word role-word--r">Betrieb</span>
+        </div>
+        <h2 class="st-headline st-headline--md" data-reveal data-stagger>
+          <span class="line">Ich bin nicht der Berater, der Ihnen erklärt,</span>
+          <span class="line">wie Ihre Welt funktioniert.</span>
+          <span class="line">Ich übersetze Ihr Wissen in <em>eine klare Linie</em>.</span>
+        </h2>
+        <div class="st-body" data-reveal>
+          <p>Ich komme in großartige Unternehmen und erschaffe gemeinsam mit den Teams vor Ort Lösungen, die das Morgen ins Heute holen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fit" id="fit">
+      <div class="st-rule" aria-hidden="true"></div>
+      <div class="st-gutter" aria-hidden="true"></div>
+      <div class="fit-inner">
+        <span class="st-kicker" data-reveal>Transformationsdesigner</span>
+        <h2 class="st-headline" data-reveal data-stagger>
+          <span class="line">Sie wollen etwas bewegen</span>
+          <span class="line">oder Dinge anders machen?</span>
+          <span class="line">Dann reden wir über <em>Ihr konkretes Problem</em>.</span>
+        </h2>
+        <div class="clothesline" aria-hidden="true"></div>
+        <ul class="sheets">
+          <li class="sheet" style="--tilt:-1.4deg">
+            <span class="sheet-clip" aria-hidden="true"></span>
+            <span class="sheet-face sheet-front">Digitalisierung &amp; KI</span>
+            <span class="sheet-face sheet-back"><b>Das Problem</b><span>„Alle probieren KI aus, aber es bleibt Spielerei. Gute Leute stecken weiter in Routinearbeit, und wo KI unser Geschäft wirklich verändern könnte, weiß keiner.“</span></span>
+          </li>
+          <li class="sheet" style="--tilt:0.9deg">
+            <span class="sheet-clip" aria-hidden="true"></span>
+            <span class="sheet-face sheet-front">Innovation</span>
+            <span class="sheet-face sheet-back"><b>Das Problem</b><span>„Wir verkaufen Produkte, aber unsere Kunden wollen Lösungen.“</span></span>
+          </li>
+          <li class="sheet" style="--tilt:-0.7deg">
+            <span class="sheet-clip" aria-hidden="true"></span>
+            <span class="sheet-face sheet-front">Menschen &amp; Wandel</span>
+            <span class="sheet-face sheet-back"><b>Das Problem</b><span>„Wir haben eine Strategie auf Papier, aber im Alltag merkt keiner was davon, und gesteuert wird sie auch nicht.“</span></span>
+          </li>
+        </ul>
+        <div class="also" data-reveal>
+          <span class="st-kicker">Auch auf Anfrage</span>
+          <p>Diese Leistungen gehören ebenfalls zu meinem Angebot. Sprechen Sie mich gern darauf an.</p>
+          <ul class="also-list">
+            <li>ESG-Strategie</li>
+            <li>Datenstrategie</li>
+            <li>Purpose und Positionierung</li>
+            <li>Projektleitung und Interimsmanagement</li>
+            <li>Dialog und Kooperation</li>
+            <li>Coaching und Sparring</li>
+          </ul>
+        </div>
+        <a class="lede-link" href="#leistungen" data-reveal>Alle Leistungen ansehen</a>
+      </div>
+    </section>
+
+    <section class="proof" id="proof">
+      <div class="proof-inner">
+        <div class="proof-photo" aria-hidden="true">
+          <img src="/img/proof-2016.jpg" alt="" />
+          <img src="/img/proof-2018.jpg" alt="" />
+          <img src="/img/proof-2022.jpg" alt="" />
+        </div>
+        <div class="proof-track">
+          <div class="proof-axis" aria-hidden="true"></div>
+          <div class="proof-intro">
+            <span class="st-kicker">Aus meinen Projekten</span>
+            <h2 class="st-headline st-headline--md">
+              Meine Projekte zeigen: Die Arbeit mit den Teams vor Ort funktioniert in <em>sehr unterschiedlichen</em> Branchen.
+            </h2>
+          </div>
+          <article class="log-page" data-photo="0" style="--tilt:-1.2deg">
+            <span class="log-dot" aria-hidden="true"></span>
+            <span class="log-year">2016</span>
+            <span class="log-field">Maschinenbau</span>
+            <p>Als Interimsmanager habe ich einen Transportbehälter für Impfstoffe vom Prototyp bis zur Produktionsreife gebracht.</p>
+          </article>
+          <article class="log-page" data-photo="1" style="--tilt:0.8deg">
+            <span class="log-dot" aria-hidden="true"></span>
+            <span class="log-year">2018</span>
+            <span class="log-field">Werkzeug- und Baustoffhandel</span>
+            <p>Ich habe Kanban-Boards entwickelt, mit denen das Unternehmen seine Projekte steuert.</p>
+          </article>
+          <article class="log-page" data-photo="2" style="--tilt:-0.5deg">
+            <span class="log-dot" aria-hidden="true"></span>
+            <span class="log-year">2022</span>
+            <span class="log-field">Rohstoffrückgewinnung</span>
+            <p>Ich habe die Teams in Zusammenarbeit, Eigenverantwortung und agilem Arbeiten geschult.</p>
+          </article>
+          <div class="proof-end">
+            <p>Weitere Projekte schicke ich Ihnen gern als PDF, ohne Kundennamen.</p>
+            <a class="btn" href="#kontakt" data-contact="Projektbeispiel anfragen">Projektbeispiel anfragen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Über Felix + CV: Porträt bleibt stehen, rechts zeichnet die Linie den Werdegang -->
+    <section class="about" id="ueber">
+      <figure class="about-photo">
+        <img src="/img/felix-portrait.jpg" alt="Felix Pliester" />
+      </figure>
+      <div class="about-copy">
+        <span class="about-kicker">Über Felix</span>
+        <h2 class="about-headline">
+          <span class="line">Ich bin Felix Pliester, Transformationsdesigner.</span>
+          <span class="line">Ich gehe mit Ihnen dorthin, wo die Arbeit gemacht wird,</span>
+          <span class="line">und entwickle gemeinsam mit Ihnen <em>Strategien für Ihre Leute</em>.</span>
+        </h2>
+        <div class="about-lede">
+          <p>
+            Ich habe Transformationsdesign studiert. Seitdem beschäftigt mich
+            eine Frage: Wie bringt man Veränderung in Gang, und wie gestaltet
+            man sie?
+          </p>
+          <p>
+            Heute begleite ich Unternehmen im Mittelstand bei Strategie,
+            Innovation und Veränderung. Dabei arbeite ich immer gemeinsam mit
+            den Teams vor Ort.
+          </p>
+          <p>
+            Dabei ist mir eines wichtig: pragmatisch etwas zu schaffen, das
+            taugt. Nur so gestalten wir Veränderung <em>by design</em>.
+          </p>
+        </div>
+        <span class="sign about-sign" data-signature aria-hidden="true"></span>
+
+        <div class="cv" id="cv">
+          <span class="st-kicker">Mein Weg</span>
+          <ol class="timeline">
+            <span class="tl-line" aria-hidden="true"></span>
+            <li class="tl-row"><span class="tl-year ph">[Jahr]</span><p>Studium Wirtschaftsinformatik</p></li>
+            <li class="tl-row"><span class="tl-year ph">[Jahr]</span><p>SAP-Beratung für ERP-Einführungen in Konzernen</p></li>
+            <li class="tl-row"><span class="tl-year ph">[Jahr]</span><p>Auszeit und Neuorientierung in Indien, unter anderem in einer Motorradwerkstatt</p></li>
+            <li class="tl-row"><span class="tl-year ph">[Jahr]</span><p>Selbstständiger Berater für den Mittelstand in Digitalisierung und Innovation</p></li>
+            <li class="tl-row"><span class="tl-year ph">[Jahr]</span><p>Masterstudium Transformationsdesign, nach der Erkenntnis, dass Digitalisierung nur mit der passenden Kultur gelingt</p></li>
+          </ol>
+          <!-- OFFEN: Alle Stationen und Jahreszahlen von Felix bestätigen lassen -->
+          <blockquote class="pencil" data-reveal>
+            Das mächtigste Werkzeug ist der <em>Bleistift</em>. Denn mit ihm kann man die Welt neu zeichnen.
+          </blockquote>
+          <!-- OFFEN: Zitat von Felix für die Website freigeben lassen -->
+          <div class="partners" data-reveal>
+            <span class="partners-label">Partnernetzwerk</span>
+            <ul class="partner-slots">
+              <li class="ph">[PLATZHALTER: Partner-Logo]</li>
+              <li class="ph">[PLATZHALTER: Partner-Logo]</li>
+              <li class="ph">[PLATZHALTER: Partner-Logo]</li>
+              <li class="ph">[PLATZHALTER: Partner-Logo]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="contact-copy">
+        <span class="st-kicker" data-reveal>Kontakt</span>
+        <h2 class="st-headline" data-reveal data-stagger>
+          <span class="line">Lassen Sie uns das gerne</span>
+          <span class="line">bei einer <em>Limo</em> vertiefen.</span>
+        </h2>
+        <p class="contact-sub" data-reveal>Ein kurzes Gespräch reicht für den Anfang. Gern schicke ich Ihnen auch ein Projektbeispiel.</p>
+        <div class="contact-actions" data-reveal>
+          <a class="btn" href="#kontakt" data-contact="Kurzes Gespräch">Kurzes Gespräch vereinbaren</a>
+          <a class="btn btn--ghost" href="#kontakt" data-contact="Projektbeispiel anfragen">Projektbeispiel anfragen</a>
+        </div>
+        <ul class="contact-direct" data-reveal>
+          <li><span>E-Mail</span><span class="ph">[wird separat geliefert]</span></li>
+          <li><span>Telefon</span><span class="ph">[wird separat geliefert]</span></li>
+        </ul>
+      </div>
+      <figure class="contact-portrait" data-reveal>
+        <img src="/img/felix-sitting.jpg" alt="Felix Pliester" loading="lazy" />
+      </figure>
+      <div class="contact-end" aria-hidden="true">
+        <span class="contact-line"></span>
+        <span class="sign contact-sign" data-signature data-signature-manual></span>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="foot-sdg">
+        <p>Meine Arbeit richtet sich vor allem nach diesen Zielen der Vereinten Nationen für nachhaltige Entwicklung:</p>
+        <!-- OFFEN: offizielle SDG-Icons erst nach Prüfung der UN-Nutzungsbedingungen -->
+        <ul class="sdgs">
+          <li class="sdg" style="--sdg:#a21942"><b>8</b><span>Menschenwürdige Arbeit und Wirtschaftswachstum</span></li>
+          <li class="sdg" style="--sdg:#fd6925"><b>9</b><span>Industrie, Innovation und Infrastruktur</span></li>
+          <li class="sdg" style="--sdg:#bf8b2e"><b>12</b><span>Nachhaltige/r Konsum und Produktion</span></li>
+          <li class="sdg" style="--sdg:#19486a"><b>17</b><span>Partnerschaften zur Erreichung der Ziele</span></li>
+        </ul>
+      </div>
+      <nav class="foot-links" aria-label="Rechtliches">
+        <a href="https://www.linkedin.com/in/felix-pliester" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- PLATZHALTER: Impressum, Datenschutz, Code of Ethics (Texte fehlen) -->
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">Code of Ethics</a>
+      </nav>
+    </footer>
+
+    <!-- Leistungs-Dialog: Karussell. Liegt auf Body-Ebene:
+         position:fixed verhält sich im gepinnten .stage-inner wie absolute -->
+    <div class="outside" aria-hidden="true"></div>
+
+    <div
+      class="topic"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="topic-title"
+      hidden
+    >
+      <button class="topic-close" type="button" aria-label="Schließen">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <span class="topic-kicker" id="topic-title">Leistungen</span>
+      <div class="topic-stage">
+        <div class="topic-track"></div>
+        <button class="topic-nav topic-nav--prev" type="button" aria-label="Vorherige Leistung"><span aria-hidden="true">&larr;</span></button>
+        <button class="topic-nav topic-nav--next" type="button" aria-label="Nächste Leistung"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <div class="topic-foot">
+        <span class="topic-count" aria-live="polite"></span>
+        <a class="btn btn--cta topic-cta" href="#kontakt" data-contact="Gespräch zu einer Leistung">Darüber sprechen <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- Kontaktfenster für Projektbeispiel, Gespräch und Leistungen -->
+    <div
+      class="cmodal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cm-title"
+      hidden
+    >
+      <div class="cmodal-card">
+        <button class="cmodal-close" type="button" aria-label="Schließen">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <span class="topic-kicker">Kontakt</span>
+        <h3 class="cmodal-title" id="cm-title">Kurzes Gespräch</h3>
+        <form class="cmodal-form" novalidate>
+          <label><span>Name</span><input type="text" name="name" autocomplete="name" /></label>
+          <label><span>Unternehmen</span><input type="text" name="company" autocomplete="organization" /></label>
+          <label class="cmodal-wide"><span>E-Mail</span><input type="email" name="email" autocomplete="email" /></label>
+          <label class="cmodal-wide"><span>Nachricht</span><textarea name="message" rows="4"></textarea></label>
+          <button class="btn btn--cta" type="submit">Anfrage senden <span aria-hidden="true">&rarr;</span></button>
+        </form>
+        <!-- PLATZHALTER: Empfängeradresse folgt, bis dahin öffnet das Senden das Mailprogramm ohne Empfänger -->
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
