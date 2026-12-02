@@ -252,6 +252,8 @@ const N = topicItems.length;
 const cards = topicItems.map((it, i) => {
   const card = document.createElement("article");
   card.className = "topic-card";
+  // Lenis is stopped while the dialog is open and otherwise cancels the wheel.
+  card.setAttribute("data-lenis-prevent", "");
   card.innerHTML = `<h3 class="topic-title">${it.name}</h3>${it.html}`;
   card.addEventListener("click", () => {
     if (card.classList.contains("is-side")) goTo(i);
@@ -712,7 +714,7 @@ if (nowSec) {
       scrollTrigger: {
         trigger: nowSec,
         start: "top top",
-        end: "+=380%",
+        end: "+=430%",
         pin: ".now-inner",
         scrub: 1,
       },
@@ -744,25 +746,29 @@ if (nowSec) {
       // der vorherige Grund tritt zurück, bleibt aber gut lesbar; die Nummern bleiben voll orange
       if (i) tl.to(rowP[i - 1], { autoAlpha: 0.8, duration: 0.5 }, at);
     });
-    tl.to(rowP, { autoAlpha: 0.7, duration: 0.5 }, 4.6);
+    // 01–03 gehen ganz, bevor die Folgerung an dieselbe Stelle kommt
+    tl.to(
+      rows,
+      { autoAlpha: 0, filter: "blur(14px)", y: -20, duration: 0.5, stagger: 0.04, ease: "power1.in" },
+      4.85,
+    );
 
     // Folgerung, dann die Frage an dieselbe Stelle
-    blurIn(tl, conclusion, 4.7, 0.9);
-    blurOut(tl, conclusion, 5.9);
-    blurIn(tl, question, 6.1, 1);
+    blurIn(tl, conclusion, 5.5, 0.9);
+    blurOut(tl, conclusion, 6.7);
+    blurIn(tl, question, 6.9, 1);
 
     // Landschaft löst sich, Felix tritt aus dem Unscharfen
-    blurOut(tl, question, 7.6);
-    tl.to(rows, { autoAlpha: 0, duration: 0.5 }, 7.6)
-      .to(imgA, { autoAlpha: 0, filter: "blur(20px)", duration: 1.2 }, 7.5)
-      .to(imgB, { autoAlpha: 1, filter: "blur(0px)", scale: 1, duration: 1.2 }, 7.5)
-      .to(".now-shade", { opacity: 0.9, duration: 0.8 }, 7.7);
-    blurIn(tl, nameWords, 8.4, 0.9);
-    blurIn(tl, roleWords, 9, 0.8);
-    tl.to(".now-sign", { clipPath: "inset(-4% 0% -4% 0)", filter: "blur(0px)", duration: 0.9 }, 9.4);
+    blurOut(tl, question, 8.4);
+    tl.to(imgA, { autoAlpha: 0, filter: "blur(20px)", duration: 1.2 }, 8.3)
+      .to(imgB, { autoAlpha: 1, filter: "blur(0px)", scale: 1, duration: 1.2 }, 8.3)
+      .to(".now-shade", { opacity: 0.9, duration: 0.8 }, 8.5);
+    blurIn(tl, nameWords, 9.2, 0.9);
+    blurIn(tl, roleWords, 9.8, 0.8);
+    tl.to(".now-sign", { clipPath: "inset(-4% 0% -4% 0)", filter: "blur(0px)", duration: 0.9 }, 10.2);
     // Brücke zur nächsten Sektion
-    blurIn(tl, whyWords, 10.3, 0.9);
-    tl.to({}, { duration: 0.8 }, 11.5);
+    blurIn(tl, whyWords, 11.1, 0.9);
+    tl.to({}, { duration: 0.8 }, 12.3);
   }
 }
 

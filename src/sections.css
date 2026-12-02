@@ -155,6 +155,7 @@ body {
   margin-left: calc(min(760px, 62vw) / -2);
   padding: 44px 52px 40px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 20px;
   background: #fbfaf8;
   border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
